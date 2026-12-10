@@ -1,0 +1,417 @@
+[
+  {
+    "id": "pm_kisan",
+    "name": "PM-Kisan Samman Nidhi",
+    "for": "Farmer families",
+    "benefit": "Rs 6,000 per year in 3 instalments to the bank account",
+    "documents": [
+      "Aadhaar card",
+      "Land record (7/12 extract)",
+      "Bank passbook",
+      "Mobile number linked to Aadhaar"
+    ],
+    "source": "https://pmkisan.gov.in",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18
+      },
+      {
+        "field": "is_farmer",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "owns_farmland",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "income_tax_payer",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "govt_employee",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "ignoaps",
+    "name": "Indira Gandhi National Old Age Pension",
+    "for": "Elderly (60+) from poor families",
+    "benefit": "Monthly pension (central share + state top-up)",
+    "documents": [
+      "Aadhaar card",
+      "Age proof",
+      "BPL ration card",
+      "Bank passbook"
+    ],
+    "source": "https://nsap.nic.in",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 60
+      },
+      {
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "ignwps",
+    "name": "Indira Gandhi National Widow Pension",
+    "for": "Widows (40-79) from poor families",
+    "benefit": "Monthly pension (central share + state top-up)",
+    "documents": [
+      "Aadhaar card",
+      "Husband's death certificate",
+      "BPL ration card",
+      "Age proof",
+      "Bank passbook"
+    ],
+    "source": "https://nsap.nic.in",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "F"
+      },
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widowed"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 40
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 79
+      },
+      {
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "igndps",
+    "name": "Indira Gandhi National Disability Pension",
+    "for": "People with severe disability (18-79) from poor families",
+    "benefit": "Monthly pension (central share + state top-up)",
+    "documents": [
+      "Aadhaar card",
+      "Disability certificate / UDID card (80%+)",
+      "BPL ration card",
+      "Bank passbook"
+    ],
+    "source": "https://nsap.nic.in",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 79
+      },
+      {
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "is_disabled",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "sgnay_mh",
+    "name": "Sanjay Gandhi Niradhar Anudan Yojana (Maharashtra)",
+    "for": "Widows, divorced/abandoned women, disabled and destitute people in Maharashtra",
+    "benefit": "Monthly financial aid from the Maharashtra government",
+    "documents": [
+      "Aadhaar card",
+      "Income certificate",
+      "Residence proof",
+      "Bank passbook",
+      "Death certificate / divorce papers / disability certificate (as applicable)"
+    ],
+    "source": "https://sjsa.maharashtra.gov.in",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 64
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 21000
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "gender",
+                "op": "eq",
+                "value": "F"
+              },
+              {
+                "field": "marital_status",
+                "op": "in",
+                "value": [
+                  "widowed",
+                  "divorced_separated"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "is_disabled",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladki_bahin_mh",
+    "name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+    "for": "Women 21-65 in Maharashtra with family income up to Rs 2.5 lakh",
+    "benefit": "Monthly cash support to the woman's bank account",
+    "documents": [
+      "Aadhaar card",
+      "Maharashtra residence proof",
+      "Income certificate or yellow/orange ration card",
+      "Bank passbook (Aadhaar-linked)"
+    ],
+    "source": "https://ladakibahin.maharashtra.gov.in",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "F"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 21
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 65
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 250000
+      },
+      {
+        "field": "income_tax_payer",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "pmmvy",
+    "name": "PM Matru Vandana Yojana",
+    "for": "Pregnant women",
+    "benefit": "Rs 5,000 for the first child (more for a second child if it's a girl)",
+    "documents": [
+      "Aadhaar card",
+      "Mother & Child Protection (MCP) card",
+      "Bank passbook"
+    ],
+    "source": "https://pmmvy.wcd.gov.in",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "F"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 19
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 45
+      },
+      {
+        "field": "is_pregnant",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "ujjwala",
+    "name": "PM Ujjwala Yojana",
+    "for": "Women from poor families without a gas connection",
+    "benefit": "Free LPG gas connection",
+    "documents": [
+      "Aadhaar card",
+      "Ration card",
+      "Bank passbook"
+    ],
+    "source": "https://pmuy.gov.in",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "F"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18
+      },
+      {
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "has_lpg",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "pmjay",
+    "name": "Ayushman Bharat PM-JAY",
+    "for": "Poor families and everyone aged 70+",
+    "benefit": "Free hospital treatment up to Rs 5 lakh per family per year",
+    "documents": [
+      "Aadhaar card",
+      "Ration card"
+    ],
+    "source": "https://pmjay.gov.in",
+    "rules": [
+      {
+        "any": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 70
+          },
+          {
+            "field": "is_bpl",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eshram",
+    "name": "e-Shram Card",
+    "for": "Daily-wage and informal workers (16-59)",
+    "benefit": "Govt worker ID + accident insurance cover",
+    "documents": [
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Bank passbook"
+    ],
+    "source": "https://eshram.gov.in",
+    "rules": [
+      {
+        "field": "unorganised_worker",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 16
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 59
+      },
+      {
+        "field": "epfo_esic_member",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "income_tax_payer",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "pm_sym",
+    "name": "PM Shram Yogi Maan-dhan",
+    "for": "Informal workers (18-40) earning up to Rs 15,000/month",
+    "benefit": "Rs 3,000 monthly pension after age 60 (small monthly contribution)",
+    "documents": [
+      "Aadhaar card",
+      "Bank passbook / Jan Dhan account"
+    ],
+    "source": "https://maandhan.in",
+    "rules": [
+      {
+        "field": "unorganised_worker",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 40
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 180000
+      },
+      {
+        "field": "epfo_esic_member",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "income_tax_payer",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  }
+]
